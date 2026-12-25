@@ -10,6 +10,10 @@
         class="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:border-red-700 hover:text-red-700">
         {{ group.day }}
       </RouterLink>
+      <RouterLink :to="{ hash: '#affiche' }"
+        class="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:border-red-700 hover:text-red-700">
+        Affiche
+      </RouterLink>
       <RouterLink :to="{ hash: '#tarifs' }"
         class="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:border-red-700 hover:text-red-700">
         Tarifs
@@ -34,6 +38,24 @@
       </ul>
     </section>
 
+    <section id="affiche" aria-labelledby="poster-title">
+      <h2 id="poster-title" class="mb-3 text-xl font-bold text-stone-900">Affiche du planning 2026–2027</h2>
+      <figure class="mx-auto max-w-4xl overflow-hidden rounded-xl border border-stone-200 bg-white">
+        <a :href="posterUrl" target="_blank" rel="noopener noreferrer"
+          aria-label="Ouvrir l’affiche du planning en plein format (nouvel onglet)"
+          class="block focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-red-700">
+          <img :src="posterUrl" alt="Planning hebdomadaire des entraînements de Sport Joie Lille pour la saison 2026–2027"
+            width="2000" height="1414" loading="lazy" decoding="async" class="block h-auto w-full" />
+        </a>
+        <figcaption class="border-t border-stone-200 px-4 py-3 text-sm text-stone-700">
+          <a :href="posterUrl" target="_blank" rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center font-semibold text-red-800 underline underline-offset-4">
+            Ouvrir en plein format (nouvel onglet)
+          </a>
+        </figcaption>
+      </figure>
+    </section>
+
     <section id="tarifs">
       <h2 class="mb-3 text-xl font-bold text-stone-900">Tarifs par section</h2>
       <dl class="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
@@ -49,10 +71,6 @@
     </section>
 
     <div class="flex flex-wrap gap-x-6 gap-y-3">
-      <a href="https://github.com/user-attachments/assets/59f83651-5eda-4f0d-a0b5-49d8cfa9846c"
-        target="_blank" rel="noopener noreferrer" class="font-semibold text-red-800 underline underline-offset-4">
-        Voir l’affiche du planning 2026–2027
-      </a>
       <a href="mailto:secretariatsjl@gmail.com" class="text-stone-700 underline underline-offset-4">
         Contacter le secrétariat
       </a>
@@ -61,6 +79,8 @@
 </template>
 
 <script setup lang="ts">
+const posterUrl = 'https://github.com/user-attachments/assets/59f83651-5eda-4f0d-a0b5-49d8cfa9846c'
+
 const gyms = {
   pacome: {
     name: 'Salle Pacôme',
