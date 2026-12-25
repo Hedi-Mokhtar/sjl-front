@@ -9,7 +9,7 @@
       <section v-for="category in directory" :key="category.title"
         class="overflow-hidden rounded-2xl border border-stone-200 bg-white">
         <img :src="category.photo" alt="" loading="lazy"
-          class="aspect-[3/1] w-full object-cover object-[center_40%]" />
+          class="aspect-video w-full bg-stone-100 object-contain" />
         <div class="p-4 sm:p-5">
           <h2 class="text-xl font-bold text-stone-900">{{ category.title }}</h2>
           <ul class="mt-2 divide-y divide-stone-200">

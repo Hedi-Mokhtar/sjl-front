@@ -1,5 +1,5 @@
 <template>
-  <li class="relative group">
+  <li class="group">
     <RouterLink :to="{ name: 'teams' }"
       class="cursor-pointer px-4 py-2 rounded-md border-2 border-red-600 text-red-600 hover:bg-red-600 hover:text-white transition-all duration-200 font-semibold inline-flex items-center gap-1">
       <span>Équipes</span>
@@ -10,9 +10,8 @@
     </RouterLink>
 
     <!-- MEGA MENU -->
-    <div class="absolute right-0 pt-2 hidden group-hover:block group-focus-within:block z-50">
-      <div class="bg-white text-gray-800 shadow-2xl rounded-lg border-2 border-red-600 p-4"
-        :style="{ width: `${teamCategories.length * 180}px`, minWidth: '480px' }">
+    <div class="absolute left-1/2 z-50 hidden w-[45rem] max-w-[calc(100%-2rem)] -translate-x-1/2 pt-2 group-hover:block group-focus-within:block">
+      <div class="bg-white text-gray-800 shadow-2xl rounded-lg border-2 border-red-600 p-4">
 
         <div class="grid gap-4" :style="{ gridTemplateColumns: `repeat(${teamCategories.length}, 1fr)` }">
 
