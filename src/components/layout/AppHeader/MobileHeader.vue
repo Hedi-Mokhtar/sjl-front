@@ -44,6 +44,10 @@
 
         <!-- Sous-menu équipe -->
         <div v-if="equipeOpen" class="mt-2 space-y-2 bg-white rounded-lg p-3 border-2 border-gray-200">
+          <RouterLink :to="{ name: 'teams' }" @click="closeMenu"
+            class="block rounded-md bg-red-50 px-3 py-2.5 text-sm font-semibold text-red-800 hover:underline">
+            Toutes les équipes
+          </RouterLink>
           <div v-for="category in teamCategories" :key="category.title" class="space-y-1">
 
             <!-- Titre catégorie avec bordure gauche -->
