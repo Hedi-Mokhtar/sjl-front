@@ -1,172 +1,143 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-gray-50 to-red-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="mx-auto max-w-5xl space-y-8 pb-6">
+    <header>
+      <h1 class="text-3xl font-black tracking-tight text-stone-900 sm:text-5xl">Horaires et tarifs</h1>
+      <p class="mt-2 text-stone-700">Créneaux habituels des entraînements pour la saison 2026–2027.</p>
+    </header>
 
-      <!-- Header -->
-      <section class="text-center mb-8 sm:mb-12">
-        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 mb-4">
-          Horaires & Entraînements
-        </h1>
-        <p class="text-lg text-gray-600">
-          Retrouvez les créneaux de chaque équipe
-        </p>
-      </section>
+    <nav aria-label="Jours d’entraînement" class="flex flex-wrap gap-2">
+      <RouterLink v-for="group in scheduleByDay" :key="group.day" :to="{ hash: '#' + group.day.toLowerCase() }"
+        class="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:border-red-700 hover:text-red-700">
+        {{ group.day }}
+      </RouterLink>
+      <RouterLink :to="{ hash: '#tarifs' }"
+        class="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:border-red-700 hover:text-red-700">
+        Tarifs
+      </RouterLink>
+    </nav>
 
-      <!-- Vue Desktop : Tableau (visible uniquement sur écrans larges) -->
-      <div class="hidden lg:block mb-12">
-        <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200">
-          <div class="overflow-x-auto">
-            <table class="min-w-full">
-              <thead class="bg-gradient-to-r from-red-600 to-red-700 text-white">
-                <tr>
-                  <th class="py-4 px-6 text-left font-semibold">Section / Équipe</th>
-                  <th class="py-4 px-6 text-left font-semibold">Jours d'entraînement</th>
-                  <th class="py-4 px-6 text-left font-semibold">Tarifs</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="(team, index) in teams" :key="index" :class="index % 2 === 0 ? 'bg-gray-50' : 'bg-white'"
-                  class="border-b border-gray-200 hover:bg-red-50 transition-colors">
-                  <td class="py-4 px-6">
-                    <div class="font-semibold text-gray-800">{{ team.name }}</div>
-                    <div v-if="team.details" class="text-sm text-gray-500 mt-1">{{ team.details }}</div>
-                  </td>
-                  <td class="py-4 px-6">
-                    <div v-for="(schedule, idx) in team.schedules" :key="idx" class="mb-1">
-                      <span class="text-gray-700">{{ schedule }}</span>
-                    </div>
-                  </td>
-                  <td class="py-4 px-6">
-                    <span class="text-xl font-bold text-red-600">{{ team.price }}</span>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+    <section v-for="group in scheduleByDay" :id="group.day.toLowerCase()" :key="group.day">
+      <h2 class="mb-3 text-xl font-bold text-stone-900">{{ group.day }}</h2>
+      <ul class="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
+        <li v-for="entry in group.entries" :key="entry.name + entry.start"
+          class="grid gap-1 px-4 py-3 sm:grid-cols-[9rem_1fr_auto] sm:items-center sm:gap-4 sm:px-5">
+          <span class="font-semibold tabular-nums text-red-800">{{ entry.start }} – {{ entry.end }}</span>
+          <div>
+            <span class="font-semibold text-stone-900">{{ entry.name }}</span>
+            <span v-if="entry.note" class="ml-2 text-sm text-stone-600">({{ entry.note }})</span>
           </div>
-        </div>
-      </div>
-
-      <!-- Vue Mobile/Tablette : Cartes (visible sur petits écrans) -->
-      <div class="block lg:hidden space-y-4 mb-12">
-        <div v-for="(team, index) in teams" :key="index"
-          class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200 transition-all hover:shadow-xl">
-
-          <!-- Header de la carte -->
-          <div class="bg-gradient-to-r from-red-600 to-red-700 px-4 py-3">
-            <h3 class="font-bold text-white text-lg">{{ team.name }}</h3>
-            <p v-if="team.details" class="text-red-50 text-sm mt-1">{{ team.details }}</p>
-          </div>
-
-          <!-- Contenu de la carte -->
-          <div class="p-4 space-y-4">
-
-            <!-- Horaires -->
-            <div>
-              <div class="flex items-center gap-2 mb-2">
-                <svg class="w-5 h-5 text-red-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <span class="font-semibold text-gray-800">Horaires</span>
-              </div>
-              <div class="space-y-1 ml-0">
-                <div v-for="(schedule, idx) in team.schedules" :key="idx"
-                  class="text-sm text-gray-700 bg-gray-50 px-3 py-2 rounded-lg">
-                  {{ schedule }}
-                </div>
-              </div>
-            </div>
-
-            <!-- Prix -->
-            <div class="flex items-center justify-between pt-3 border-t border-gray-200">
-              <div class="flex items-center gap-2">
-                <svg class="w-5 h-5 text-red-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <span class="font-semibold text-gray-800">Tarif</span>
-              </div>
-              <span class="text-2xl font-bold text-red-600">{{ team.price }}</span>
-            </div>
-
-          </div>
-        </div>
-      </div>
-
-      <section class="mb-12">
-        <img src="https://github.com/user-attachments/assets/59f83651-5eda-4f0d-a0b5-49d8cfa9846c"
-          alt="Planning Sport Joie Lille saison 2026 / 2027" class="w-full rounded-2xl shadow-xl border border-gray-200" />
-      </section>
-
-      <!-- Section Contact -->
-      <section class="bg-white rounded-2xl shadow-xl p-6 sm:p-8 text-center">
-        <div class="max-w-2xl mx-auto">
-          <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-            </svg>
-          </div>
-          <h3 class="text-xl font-bold text-gray-800 mb-2">
-            Besoin d'informations ?
-          </h3>
-          <p class="text-gray-600 mb-4">
-            Pour toute modification d'horaire ou information complémentaire
-          </p>
-          <a href="mailto:secretariatsjl@gmail.com"
-            class="inline-flex items-center gap-2 bg-red-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-700 transition-all shadow-lg hover:shadow-xl">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-            secretariatsjl@gmail.com
+          <a :href="entry.gym.directions" target="_blank" rel="noopener noreferrer"
+            class="w-fit text-sm font-medium text-stone-700 underline decoration-stone-400 underline-offset-4 hover:text-red-700">
+            Itinéraire · {{ entry.gym.name }}
           </a>
-        </div>
-      </section>
+        </li>
+      </ul>
+    </section>
 
+    <section id="tarifs">
+      <h2 class="mb-3 text-xl font-bold text-stone-900">Tarifs par section</h2>
+      <dl class="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
+        <div v-for="team in teams" :key="team.name" class="flex justify-between gap-4 px-4 py-3 sm:px-5">
+          <dt class="font-semibold text-stone-900">
+            {{ team.name }}
+            <span v-if="team.details" class="block text-sm font-normal text-stone-600">{{ team.details }}</span>
+            <span v-if="team.matches" class="block text-sm font-normal text-stone-600">{{ team.matches }}</span>
+          </dt>
+          <dd class="shrink-0 font-semibold text-red-800">{{ team.price }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <div class="flex flex-wrap gap-x-6 gap-y-3">
+      <a href="https://github.com/user-attachments/assets/59f83651-5eda-4f0d-a0b5-49d8cfa9846c"
+        target="_blank" rel="noopener noreferrer" class="font-semibold text-red-800 underline underline-offset-4">
+        Voir l’affiche du planning 2026–2027
+      </a>
+      <a href="mailto:secretariatsjl@gmail.com" class="text-stone-700 underline underline-offset-4">
+        Contacter le secrétariat
+      </a>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-const teams = [
+const gyms = {
+  pacome: {
+    name: 'Salle Pacôme',
+    directions: 'https://www.google.com/maps/dir/?api=1&destination=50.6245898%2C3.0298099',
+  },
+  lestiboudois: {
+    name: 'Salle Lestiboudois',
+    directions: 'https://www.google.com/maps/dir/?api=1&destination=Salle+Lestiboudois%2C+Lille',
+  },
+}
+
+interface TrainingSlot {
+  day: string
+  start: string
+  end: string
+  gym?: keyof typeof gyms
+  note?: string
+}
+
+interface ScheduleSection {
+  name: string
+  details: string
+  schedules: TrainingSlot[]
+  matches?: string
+  price: string
+}
+
+const teams: ScheduleSection[] = [
   {
     name: 'École de volley',
     details: 'M7, M9, M11 (né(e)s entre 2015 et 2020)',
-    schedules: ['Mercredi 18h00 - 19h00 (MIXTE)'],
+    schedules: [{ day: 'Mercredi', start: '18h00', end: '19h00', note: 'MIXTE' }],
     price: '45€',
   },
   {
     name: 'Minimes Filles',
     details: 'M15 (né(e)s entre 2011 et 2014)',
-    schedules: ['Mercredi 18h00 - 19h00', 'Jeudi 18h00 - 19h30'],
+    schedules: [
+      { day: 'Mercredi', start: '18h00', end: '19h00' },
+      { day: 'Jeudi', start: '18h00', end: '19h30' }
+    ],
     price: '55€',
   },
   {
     name: 'Minimes Garçons',
     details: 'M15 (né(e)s entre 2011 et 2014)',
-    schedules: ['Mercredi 18h00 - 19h00', 'Jeudi 18h00 - 19h30'],
+    schedules: [
+      { day: 'Mercredi', start: '18h00', end: '19h00' },
+      { day: 'Jeudi', start: '18h00', end: '19h30' }
+    ],
     price: '55€',
   },
   {
     name: 'Cadets Masculins',
     details: 'M18 (nés en 2008, 2009, 2010)',
-    schedules: ['Mardi 19h30 - 21h00', 'Jeudi 18h00 - 19h30 (une semaine sur deux)'],
+    schedules: [
+      { day: 'Mardi', start: '19h30', end: '21h00' },
+      { day: 'Jeudi', start: '18h00', end: '19h30', note: 'une semaine sur deux' }
+    ],
     price: '80€',
   },
   {
     name: 'Cadettes Féminines',
     details: 'M18 (nées en 2008, 2009, 2010)',
-    schedules: ['Mardi 19h00 - 20h30', 'Jeudi 18h00 - 19h30 (une semaine sur deux)'],
+    schedules: [
+      { day: 'Mardi', start: '19h00', end: '20h30' },
+      { day: 'Jeudi', start: '18h00', end: '19h30', note: 'une semaine sur deux' }
+    ],
     price: '80€',
   },
   {
     name: 'Section Loisir',
     details: '',
     schedules: [
-      'Mercredi 19h00 - 20h45 (encadré)',
-      'Mercredi 20h45 - 22h30',
-      'Samedi (Lestiboudois) 15h00 - 17h30 (jeu libre)',
+      { day: 'Mercredi', start: '19h00', end: '20h45', note: 'encadré' },
+      { day: 'Mercredi', start: '20h45', end: '22h30' },
+      { day: 'Samedi', start: '15h00', end: '17h30', gym: 'lestiboudois', note: 'jeu libre' },
     ],
     price: '90€',
   },
@@ -174,30 +145,49 @@ const teams = [
     name: "Section Compet'Lib",
     details: 'Mixte, 4 équipes',
     schedules: [
-      'Lundi 20h00 - 22h30',
-      'Jeudi 21h00 - 22h30 (2 terrains)',
-      'Matchs à domicile le lundi',
-      "Matchs à l'extérieur en semaine",
+      { day: 'Lundi', start: '20h00', end: '22h30' },
+      { day: 'Jeudi', start: '21h00', end: '22h30', note: '2 terrains' },
     ],
+    matches: "Matchs à domicile le lundi, à l’extérieur en semaine",
     price: '115€',
   },
   {
     name: 'Seniors 1 féminines',
     details: 'Prénationale',
-    schedules: ['Mardi 21h00 - 22h30', 'Jeudi 19h30 - 20h30', 'Matchs le week-end'],
+    schedules: [
+      { day: 'Mardi', start: '21h00', end: '22h30' },
+      { day: 'Jeudi', start: '19h30', end: '20h30' }
+    ],
+    matches: 'Matchs le week-end',
     price: '125€',
   },
   {
     name: 'Seniors 2 féminines',
     details: 'Régionale',
-    schedules: ['Mardi 19h30 - 21h00', 'Jeudi 21h00 - 22h30', 'Matchs le week-end'],
+    schedules: [
+      { day: 'Mardi', start: '19h30', end: '21h00' },
+      { day: 'Jeudi', start: '21h00', end: '22h30' }
+    ],
+    matches: 'Matchs le week-end',
     price: '125€',
   },
   {
     name: 'Seniors 1 masculins',
     details: 'Régionale',
-    schedules: ['Mardi 21h00 - 22h30', 'Jeudi 19h30 - 20h30', 'Matchs le week-end'],
+    schedules: [
+      { day: 'Mardi', start: '21h00', end: '22h30' },
+      { day: 'Jeudi', start: '19h30', end: '20h30' }
+    ],
+    matches: 'Matchs le week-end',
     price: '125€',
   },
 ]
+
+const scheduleByDay = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Samedi'].map(day => ({
+  day,
+  entries: teams.flatMap(team => team.schedules
+    .filter(slot => slot.day === day)
+    .map(slot => ({ ...slot, name: team.name, gym: gyms[slot.gym ?? 'pacome'] })))
+    .sort((a, b) => a.start.localeCompare(b.start)),
+}))
 </script>
