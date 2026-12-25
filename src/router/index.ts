@@ -10,6 +10,7 @@ import PartnersView from '@/views/PartnersView.vue'
 import VolunteersView from '@/views/VolunteersView.vue'
 import VolunteerRolesView from '@/views/VolunteerRolesView.vue'
 import ShopView from '@/views/ShopView.vue'
+import MembersView from '@/views/MembersView.vue'
 
 
 
@@ -20,6 +21,7 @@ const router = createRouter({
     { path: '/teams', name: 'teams', component: TeamsView },
     { path: '/infos-inscriptions', name: 'schedule', component: ScheduleView },
     { path: '/shop', name: 'shop', component: ShopView },
+    { path: '/espace-membres', name: 'members', component: MembersView },
     { path: '/subscription', name: 'subscription', component: SubscriptionView },
     { path: '/contact', name: 'contact', component: ContactView },
     { path: '/partners', name: 'partners', component: PartnersView },
