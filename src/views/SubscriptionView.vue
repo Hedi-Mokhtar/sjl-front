@@ -5,7 +5,7 @@
     <div class="w-full bg-red-900 text-white py-12 sm:py-16 text-center">
       <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-2"
         style="font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.05em;">
-        INSCRIPTIONS 2025-2026
+        INSCRIPTIONS 2026–2027
       </h1>
       <p class="text-base sm:text-lg text-red-100">
         Rejoignez Sport Joie Lille !
