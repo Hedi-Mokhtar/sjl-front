@@ -10,6 +10,9 @@
       <p class="text-base sm:text-lg text-red-100">
         Les inscriptions pour la saison 2026–2027 sont fermées.
       </p>
+      <p class="mt-2 px-4 text-sm text-red-100 sm:text-base">
+        Pour demander un essai, contacte le secrétariat via le formulaire de ta catégorie ci-dessous.
+      </p>
     </div>
 
     <SportEasyAccess />
@@ -53,6 +56,10 @@
             </div>
           </div>
 
+          <RouterLink :to="{ name: 'contact', query: { type: 'loisir' } }"
+            class="mt-auto block w-full bg-blue-600 text-white text-center py-3 sm:py-4 rounded-lg font-semibold shadow-md hover:bg-blue-700 hover:shadow-lg transition-all duration-200">
+            Demander un essai →
+          </RouterLink>
         </div>
       </div>
 
@@ -90,7 +97,13 @@
               </svg>
               Esprit d'équipe
             </div>
-          </div>        </div>
+          </div>
+
+          <RouterLink :to="{ name: 'contact', query: { type: 'competition' } }"
+            class="mt-auto block w-full bg-red-600 text-white text-center py-3 sm:py-4 rounded-lg font-semibold shadow-md hover:bg-red-700 hover:shadow-lg transition-all duration-200">
+            Demander un essai →
+          </RouterLink>
+        </div>
       </div>
 
       <!-- COMPET'LIB -->
@@ -129,6 +142,10 @@
             </div>
           </div>
 
+          <RouterLink :to="{ name: 'contact', query: { type: 'competlib' } }"
+            class="mt-auto block w-full bg-orange-600 text-white text-center py-3 sm:py-4 rounded-lg font-semibold shadow-md hover:bg-orange-700 hover:shadow-lg transition-all duration-200">
+            Demander un essai →
+          </RouterLink>
         </div>
       </div>
 
@@ -169,6 +186,10 @@
             </div>
           </div>
 
+          <RouterLink :to="{ name: 'contact', query: { type: 'jeunes' } }"
+            class="mt-auto block w-full bg-green-600 text-white text-center py-3 sm:py-4 rounded-lg font-semibold shadow-md hover:bg-green-700 hover:shadow-lg transition-all duration-200">
+            Demander un essai →
+          </RouterLink>
         </div>
       </div>
 
