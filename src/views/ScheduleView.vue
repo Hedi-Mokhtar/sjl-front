@@ -5,58 +5,67 @@
       <p class="mt-2 text-stone-700">Créneaux habituels des entraînements pour la saison 2026–2027.</p>
     </header>
 
-    <nav aria-label="Jours d’entraînement" class="flex flex-wrap gap-2">
-      <RouterLink v-for="group in scheduleByDay" :key="group.day" :to="{ hash: '#' + group.day.toLowerCase() }"
-        class="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:border-red-700 hover:text-red-700">
-        {{ group.day }}
-      </RouterLink>
-      <RouterLink :to="{ hash: '#affiche' }"
-        class="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:border-red-700 hover:text-red-700">
-        Affiche
-      </RouterLink>
-      <RouterLink :to="{ hash: '#tarifs' }"
-        class="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:border-red-700 hover:text-red-700">
-        Tarifs
+    <nav aria-label="Horaires ou tarifs" class="inline-flex max-w-full gap-1 rounded-xl border border-stone-200 bg-stone-100 p-1">
+      <RouterLink v-for="view in views" :key="view.label" :to="view.to" custom v-slot="{ href, navigate }">
+        <a :href="href" :aria-current="showPrices === view.prices ? 'page' : undefined"
+          class="rounded-lg px-4 py-2.5 text-center text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-700 sm:px-6"
+          :class="showPrices === view.prices ? 'bg-red-700 text-white shadow-sm' : 'text-stone-800 hover:bg-white'"
+          @click="navigate">
+          {{ view.label }}
+        </a>
       </RouterLink>
     </nav>
 
-    <section v-for="group in scheduleByDay" :id="group.day.toLowerCase()" :key="group.day">
-      <h2 class="mb-3 text-xl font-bold text-stone-900">{{ group.day }}</h2>
-      <ul class="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
-        <li v-for="entry in group.entries" :key="entry.name + entry.start"
-          class="grid gap-1 px-4 py-3 sm:grid-cols-[9rem_1fr_auto] sm:items-center sm:gap-4 sm:px-5">
-          <span class="font-semibold tabular-nums text-red-800">{{ entry.start }} – {{ entry.end }}</span>
-          <div>
-            <span class="font-semibold text-stone-900">{{ entry.name }}</span>
-            <span v-if="entry.note" class="ml-2 text-sm text-stone-600">({{ entry.note }})</span>
-          </div>
-          <a :href="entry.gym.directions" target="_blank" rel="noopener noreferrer"
-            class="w-fit text-sm font-medium text-stone-700 underline decoration-stone-400 underline-offset-4 hover:text-red-700">
-            Itinéraire · {{ entry.gym.name }}
-          </a>
-        </li>
-      </ul>
-    </section>
+    <template v-if="!showPrices">
+      <nav aria-label="Jours d’entraînement" class="flex flex-wrap gap-2">
+        <RouterLink v-for="group in scheduleByDay" :key="group.day" :to="{ hash: '#' + group.day.toLowerCase() }"
+          class="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:border-red-700 hover:text-red-700">
+          {{ group.day }}
+        </RouterLink>
+        <RouterLink :to="{ hash: '#affiche' }"
+          class="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:border-red-700 hover:text-red-700">
+          Affiche
+        </RouterLink>
+      </nav>
 
-    <section id="affiche" aria-labelledby="poster-title">
-      <h2 id="poster-title" class="mb-3 text-xl font-bold text-stone-900">Affiche du planning 2026–2027</h2>
-      <figure class="mx-auto max-w-4xl overflow-hidden rounded-xl border border-stone-200 bg-white">
-        <a :href="posterUrl" target="_blank" rel="noopener noreferrer"
-          aria-label="Ouvrir l’affiche du planning en plein format (nouvel onglet)"
-          class="block focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-red-700">
-          <img :src="posterUrl" alt="Planning hebdomadaire des entraînements de Sport Joie Lille pour la saison 2026–2027"
-            width="2000" height="1414" loading="lazy" decoding="async" class="block h-auto w-full" />
-        </a>
-        <figcaption class="border-t border-stone-200 px-4 py-3 text-sm text-stone-700">
+      <section v-for="group in scheduleByDay" :id="group.day.toLowerCase()" :key="group.day">
+        <h2 class="mb-3 text-xl font-bold text-stone-900">{{ group.day }}</h2>
+        <ul class="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
+          <li v-for="entry in group.entries" :key="entry.name + entry.start"
+            class="grid gap-1 px-4 py-3 sm:grid-cols-[9rem_1fr_auto] sm:items-center sm:gap-4 sm:px-5">
+            <span class="font-semibold tabular-nums text-red-800">{{ entry.start }} – {{ entry.end }}</span>
+            <div>
+              <span class="font-semibold text-stone-900">{{ entry.name }}</span>
+              <span v-if="entry.note" class="ml-2 text-sm text-stone-600">({{ entry.note }})</span>
+            </div>
+            <a :href="entry.gym.directions" target="_blank" rel="noopener noreferrer"
+              class="w-fit text-sm font-medium text-stone-700 underline decoration-stone-400 underline-offset-4 hover:text-red-700">
+              Itinéraire · {{ entry.gym.name }}
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section id="affiche" aria-labelledby="poster-title">
+        <h2 id="poster-title" class="mb-3 text-xl font-bold text-stone-900">Affiche du planning 2026–2027</h2>
+        <figure class="mx-auto max-w-4xl overflow-hidden rounded-xl border border-stone-200 bg-white">
           <a :href="posterUrl" target="_blank" rel="noopener noreferrer"
-            class="inline-flex min-h-11 items-center font-semibold text-red-800 underline underline-offset-4">
-            Ouvrir en plein format (nouvel onglet)
+            aria-label="Ouvrir l’affiche du planning en plein format (nouvel onglet)"
+            class="block focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-red-700">
+            <img :src="posterUrl" alt="Planning hebdomadaire des entraînements de Sport Joie Lille pour la saison 2026–2027"
+              width="2000" height="1414" loading="lazy" decoding="async" class="block h-auto w-full" />
           </a>
-        </figcaption>
-      </figure>
-    </section>
+          <figcaption class="border-t border-stone-200 px-4 py-3 text-sm text-stone-700">
+            <a :href="posterUrl" target="_blank" rel="noopener noreferrer"
+              class="inline-flex min-h-11 items-center font-semibold text-red-800 underline underline-offset-4">
+              Ouvrir en plein format (nouvel onglet)
+            </a>
+          </figcaption>
+        </figure>
+      </section>
+    </template>
 
-    <section id="tarifs">
+    <section v-else id="tarifs">
       <h2 class="mb-3 text-xl font-bold text-stone-900">Tarifs par section</h2>
       <dl class="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
         <div v-for="team in teams" :key="team.name" class="flex justify-between gap-4 px-4 py-3 sm:px-5">
@@ -79,6 +88,17 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+
+const route = useRoute()
+const showPrices = computed(() => route.query.vue === 'tarifs' || route.hash === '#tarifs')
+
+const views = [
+  { label: 'Horaires', prices: false, to: { name: 'schedule' } },
+  { label: 'Tarifs', prices: true, to: { name: 'schedule', query: { vue: 'tarifs' } } },
+]
+
 const posterUrl = 'https://github.com/user-attachments/assets/59f83651-5eda-4f0d-a0b5-49d8cfa9846c'
 
 const gyms = {
