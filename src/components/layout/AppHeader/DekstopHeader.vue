@@ -1,5 +1,5 @@
 <template>
-  <nav class="hidden md:flex md:items-center md:gap-4">
+  <nav class="hidden xl:flex xl:items-center xl:gap-4">
     <!-- Navigation principale -->
     <ul class="flex items-center space-x-3 lg:space-x-4">
 
@@ -17,6 +17,13 @@
         <RouterLink :to="item.path"
           class="px-4 py-2 rounded-md border-2 border-red-600 text-red-600 hover:bg-red-600 hover:text-white transition-all duration-200 font-semibold">
           {{ item.label }}
+        </RouterLink>
+      </li>
+
+      <li>
+        <RouterLink :to="{ name: 'members' }"
+          class="whitespace-nowrap rounded-md px-2 py-2 text-sm font-medium text-gray-700 hover:text-red-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-700">
+          Espace membres
         </RouterLink>
       </li>
 
