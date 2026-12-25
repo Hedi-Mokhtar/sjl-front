@@ -95,7 +95,7 @@ export const volunteers: Volunteer[] = [
     executive: false,
     referee: false,
     coach: true,
-    coachDescription: 'Coach et entraîneur de la M18, M15 et M13 masculine',
+    coachDescription: 'Coach et entraîneur des M18 et M15 masculines',
     volunteerExtra: true,
     volunteerExtraDescription: 'Responsable de la section jeune masculine'
   },
@@ -262,6 +262,8 @@ export const volunteers: Volunteer[] = [
     name: 'Jeanne',
     picture: jeannePicture,
     executive: true,
-    executiveDescription: "Responsable de la section compet'lib D"
+    executiveDescription: 'Responsable des partenariats',
+    volunteerExtra: true,
+    volunteerExtraDescription: "Responsable de la section compet'lib D"
   }
 ]
