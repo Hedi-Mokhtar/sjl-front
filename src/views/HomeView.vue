@@ -63,6 +63,8 @@
       </div>
     </section>
 
+    <SportEasyAccess />
+
     <!-- Section des cartes - Responsive -->
     <section class="mt-8 sm:mt-12 md:mt-16 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
@@ -113,7 +115,7 @@
           </div>
         </a>
 
-        <!-- Carte Autres services -->
+        <!-- Carte Inscriptions -->
         <RouterLink to="/subscription"
           class="group p-6 bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer block sm:col-span-2 lg:col-span-1">
           <div class="flex items-center mb-3">
@@ -125,9 +127,9 @@
             </div>
             <h3 class="font-bold text-xl text-gray-800 group-hover:text-red-600 transition-colors">Inscriptions</h3>
           </div>
-          <p class="text-gray-600">Rejoignez notre club et inscrivez-vous dès maintenant</p>
+          <p class="text-gray-600">Les inscriptions pour la saison 2026–2027 sont fermées.</p>
           <div class="mt-4 flex items-center text-red-600 font-semibold">
-            <span>Découvrir</span>
+            <span>Voir les informations</span>
             <svg class="w-4 h-4 ml-1 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor"
               viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -141,20 +143,6 @@
     <!-- Carte Google Maps -->
     <LocationMap />
 
-    <!-- Section Call to Action -->
-    <section class="mt-8 sm:mt-12 md:mt-16 w-full max-w-7xl px-4 sm:px-6 lg:px-8 pb-12">
-      <div
-        class="bg-gradient-to-r from-red-600 to-red-700 rounded-xl p-6 sm:p-8 md:p-12 text-white text-center shadow-xl">
-        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">Rejoignez-nous !</h2>
-        <p class="text-base sm:text-lg mb-6 max-w-2xl mx-auto">
-          Sport Joie Lille vous accueille pour pratiquer le volley-ball dans une ambiance conviviale et compétitive.
-        </p>
-        <RouterLink to="/subscription"
-          class="inline-block bg-white text-red-600 px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-semibold hover:bg-gray-100 transition-all hover:scale-105 shadow-lg">
-          Nous rejoindre
-        </RouterLink>
-      </div>
-    </section>
   </div>
 </template>
 
@@ -167,6 +155,7 @@ import clubPic3 from '@/assets/images/clubpic3.jpg'
 import clubPic4 from '@/assets/images/clubpic4.jpg'
 
 import LocationMap from '@/components/common/LocationMap.vue'
+import SportEasyAccess from '@/components/common/SportEasyAccess.vue'
 
 const images = [clubPic1, clubPic2, clubPic3, clubPic4]
 const currentIndex = ref(0)
