@@ -1,12 +1,11 @@
+import etiennePicture from '@/assets/images/volunteers/etienne.jpg'
+import eddyPicture from '@/assets/images/volunteers/eddy.jpg'
 import clairePicture from '@/assets/images/volunteers/claire.jpg'
 import frederiquePicture from '@/assets/images/volunteers/frederique.jpg'
 import francoisPicture from '@/assets/images/volunteers/francois.jpg'
 import yvonPicture from '@/assets/images/volunteers/yvon.jpg'
-import marionPicture from '@/assets/images/volunteers/marion.jpg'
 import hediPicture from '@/assets/images/volunteers/hedi.jpg'
 import aymericPicture from '@/assets/images/volunteers/aymeric.jpg'
-import marionCPicture from '@/assets/images/volunteers/marionC.jpg'
-import elodiePicture from '@/assets/images/volunteers/elodie.jpg'
 import audePicture from '@/assets/images/volunteers/aude.jpg'
 import wailPicture from '@/assets/images/volunteers/wail.jpg'
 import sorayaPicture from '@/assets/images/volunteers/soraya.jpg'
@@ -18,7 +17,6 @@ import vincentPicture from '@/assets/images/volunteers/vincent.jpg'
 import pierrePicture from '@/assets/images/volunteers/pierre.jpg'
 import quentinPicture from '@/assets/images/volunteers/quentin.jpg'
 import ludivinePicture from '@/assets/images/volunteers/ludivine.jpg'
-import jeanYvesPicture from '@/assets/images/volunteers/jeanyves.jpg'
 import marionRPicture from '@/assets/images/volunteers/marionR.jpg'
 import yseultPicture from '@/assets/images/volunteers/yseult.jpg'
 import jonathanPicture from '@/assets/images/volunteers/jonathan.jpg'
@@ -46,7 +44,7 @@ export const volunteers: Volunteer[] = [
     executiveDescription: 'Présidente',
     referee: false,
     coach: true,
-    coachDescription: 'Entraîneur bénévole',
+    coachDescription: 'Entraîneuse de la Régionale Masculine',
     volunteerExtra: false
   },
   {
@@ -56,8 +54,7 @@ export const volunteers: Volunteer[] = [
     executive: true,
     executiveDescription: 'Responsable Sportive',
     referee: false,
-    coach: true,
-    coachDescription: 'Coach & Entraîneur de la Régionale Masculine',
+    coach: false,
     volunteerExtra: false
   },
   {
@@ -82,16 +79,6 @@ export const volunteers: Volunteer[] = [
     volunteerExtraDescription: "Responsable de la section compet'lib A"
   },
   {
-    id: '5',
-    name: 'Marion',
-    picture: marionPicture,
-    executive: true,
-    executiveDescription: 'Responsable Événementielle',
-    referee: false,
-    coach: false,
-    volunteerExtra: false
-  },
-  {
     id: '6',
     name: 'Marion R',
     picture: marionRPicture,
@@ -108,25 +95,14 @@ export const volunteers: Volunteer[] = [
     executive: false,
     referee: false,
     coach: true,
-    coachDescription: 'Coach et entraîneur de la M18, M15 et M13 masculine',
+    coachDescription: 'Coach et entraîneur des M18 et M15 masculines',
     volunteerExtra: true,
     volunteerExtraDescription: 'Responsable de la section jeune masculine'
   },
   {
-    id: '8',
-    name: 'Marion',
-    picture: marionCPicture,
-    executive: false,
-    referee: true,
-    coach: true,
-    coachDescription: 'Coach & Entraîneur de la M15 et M13 féminine',
-    volunteerExtra: true,
-    volunteerExtraDescription: 'Responsable arbitrage'
-  },
-  {
-    id: '9',
-    name: 'Elodie',
-    picture: elodiePicture,
+    id: '26',
+    name: 'Eddy',
+    picture: eddyPicture,
     executive: false,
     referee: false,
     coach: true,
@@ -150,6 +126,15 @@ export const volunteers: Volunteer[] = [
     picture: wailPicture,
     executive: false,
     referee: true,
+    coach: false,
+    volunteerExtra: false
+  },
+  {
+    id: '27',
+    name: 'Étienne',
+    picture: etiennePicture,
+    executive: false,
+    referee: false,
     coach: true,
     coachDescription: 'Entraîneur de la Prénationale Féminine',
     volunteerExtra: false
@@ -161,7 +146,7 @@ export const volunteers: Volunteer[] = [
     executive: false,
     referee: false,
     coach: true,
-    coachDescription: 'Coach bénévole',
+    coachDescription: 'Coach et Entraîneur de la M18 féminine',
     volunteerExtra: false
   },
   {
@@ -241,16 +226,6 @@ export const volunteers: Volunteer[] = [
     volunteerExtra: false
   },
   {
-    id: '21',
-    name: 'Jean-Yves',
-    picture: jeanYvesPicture,
-    executive: false,
-    referee: false,
-    coach: false,
-    volunteerExtra: true,
-    volunteerExtraDescription: 'Webmaster du site internet'
-  },
-  {
     id: '22',
     name: 'Hedi',
     picture: hediPicture,
@@ -258,9 +233,9 @@ export const volunteers: Volunteer[] = [
     executiveDescription: 'Responsable Communication interne et bénévolat',
     referee: true,
     coach: true,
-    coachDescription: 'Entraîneur M18 féminine',
+    coachDescription: 'Coach et entraîneur de la M15 féminine',
     volunteerExtra: true,
-    volunteerExtraDescription: 'Développeur site web'
+    volunteerExtraDescription: 'Responsable du site web'
   },
   {
     id: '23',
@@ -286,9 +261,8 @@ export const volunteers: Volunteer[] = [
     id: '25',
     name: 'Jeanne',
     picture: jeannePicture,
-    executive: false,
-    referee: false,
-    coach: false,
+    executive: true,
+    executiveDescription: 'Responsable des partenariats',
     volunteerExtra: true,
     volunteerExtraDescription: "Responsable de la section compet'lib D"
   }

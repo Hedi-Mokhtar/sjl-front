@@ -5,7 +5,7 @@
     <div class="w-full bg-red-900 text-white py-12 sm:py-16 text-center">
       <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-2"
         style="font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.05em;">
-        INSCRIPTIONS 2025-2026
+        INSCRIPTIONS 2026–2027
       </h1>
       <p class="text-base sm:text-lg text-red-100">
         Rejoignez Sport Joie Lille !
@@ -201,13 +201,13 @@
           <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
             👦👧 Jeunes
           </h2>
-          <p class="text-green-50 text-sm mt-2">M13, M15 et M18</p>
+          <p class="text-green-50 text-sm mt-2">École de volley, M15 et M18</p>
         </div>
 
         <div class="p-6 sm:p-8 space-y-4 flex-1 flex flex-col">
           <p class="text-gray-700 leading-relaxed">
-            Catégories M13, M15 et M18 ! Nous formons les <strong>champions de demain</strong> dans un cadre
-            éducatif et sportif. Initiation, perfectionnement et compétition adaptés à chaque âge.
+            L’école de volley propose une initiation. En M15 et M18, les équipes féminines et masculines
+            se perfectionnent et participent aux compétitions.
           </p>
 
           <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-lg">

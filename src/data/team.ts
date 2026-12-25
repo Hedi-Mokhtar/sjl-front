@@ -2,7 +2,6 @@
 import pnfTeamPic from '@/assets/images/teams/pnf/teampic.jpg'
 import r1mTeamPic from '@/assets/images/teams/r1m/teampic.jpg'
 import r1fTeamPic from '@/assets/images/teams/r1f/teampic.jpg'
-import m13mTeamPic from '@/assets/images/teams/m13m/teampic.jpg'
 import m18mTeamPic from '@/assets/images/teams/m18m/teampic.jpg'
 import m18fTeamPic from '@/assets/images/teams/m18f/teampic.jpg'
 import competlibATeamPic from '@/assets/images/teams/competliba/teampic.jpg'
@@ -15,19 +14,17 @@ import loisirTeamPic from '@/assets/images/teams/loisir/teampic.jpg'
 import defaultTeamPic from '@/assets/images/teams/default-teampic.jpg'
 
 // TrainerPics
-import pnfTrainerPic from '@/assets/images/teams/pnf/trainer.jpg'
-import r1mTrainerPic from '@/assets/images/teams/r1m/trainer.jpg'
-import m13mTrainerPic from '@/assets/images/teams/m13m/trainer.jpg'
-import m15fTrainerPic from '@/assets/images/teams/m15f/trainer.jpg'
+import etiennePic from '@/assets/images/volunteers/etienne.jpg'
+import eddyPic from '@/assets/images/volunteers/eddy.jpg'
+import clairePic from '@/assets/images/volunteers/claire.jpg'
+import hediPic from '@/assets/images/volunteers/hedi.jpg'
+import sorayaPic from '@/assets/images/volunteers/soraya.jpg'
+import yvonPic from '@/assets/images/volunteers/yvon.jpg'
+import m15mTrainerPic from '@/assets/images/teams/m15m/trainer.jpg'
 import m18fTrainerPic from '@/assets/images/teams/m18f/trainer.jpg'
 import m18mTrainerPic from '@/assets/images/teams/m18m/trainer.jpg'
-import r1fTrainerPic from '@/assets/images/teams/r1f/trainer.jpg'
-
-//CoTrainerPics
-import m18fcoTrainerPic from '@/assets/images/teams/m18f/cotrainer.jpg'
 
 //LeaderPics
-import competlibALeaderPic from '@/assets/images/teams/competliba/leaderpic.jpg'
 import competlibBLeaderPic from '@/assets/images/teams/competlibb/leaderpic.jpg'
 import competlibCLeaderPic from '@/assets/images/teams/competlibc/leaderpic.jpg'
 import competlibDLeaderPic from '@/assets/images/teams/competlibd/leaderpic.jpg'
@@ -60,7 +57,6 @@ export interface TeamData {
   widgetId?: string
   clubUrl?: string
   ffvbUrl?: string
-  recruitmentStatus?: 'full' | 'forming'
 }
 
 export const teamsData: Record<string, TeamData> = {
@@ -68,8 +64,8 @@ export const teamsData: Record<string, TeamData> = {
     id: 'prenational-fem',
     title: 'Pré-Nationale Féminine',
     teamPic: pnfTeamPic,
-    trainerPic: pnfTrainerPic,
-    trainerName: 'Wail',
+    trainerPic: etiennePic,
+    trainerName: 'Étienne',
     schedule: [
       { day: 'Mardi', time: '20h00 – 22h00', location: 'Salle Pacome' },
       { day: 'Jeudi', time: '20h00 – 22h00', location: 'Salle Pacome' }
@@ -78,15 +74,14 @@ export const teamsData: Record<string, TeamData> = {
     widgetVersion: 'legacy',
     clubUrl: 'https://scorenco.com/volley/clubs/as-sport-et-joie-lille/',
     ffvbUrl:
-      'https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2025/2026&codent=LIFL&poule=PFA',
-    recruitmentStatus: 'forming'
+      'https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2025/2026&codent=LIFL&poule=PFA'
   },
   'regional-masc': {
     id: 'regional-masc',
     title: 'Régionale Masculine',
     teamPic: r1mTeamPic,
-    trainerPic: r1mTrainerPic,
-    trainerName: 'Fred',
+    trainerPic: clairePic,
+    trainerName: 'Claire',
     schedule: [
       { day: 'Mardi', time: '20h45 – 22h30', location: 'Salle Pacome' },
       { day: 'Jeudi', time: '20h45 – 22h30', location: 'Salle Pacome' }
@@ -95,15 +90,14 @@ export const teamsData: Record<string, TeamData> = {
     widgetVersion: 'legacy',
     clubUrl: 'https://scorenco.com/volley/clubs/as-sport-et-joie-lille/',
     ffvbUrl:
-      'https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2025/2026&codent=LIFL&poule=1MB',
-    recruitmentStatus: 'full'
+      'https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2025/2026&codent=LIFL&poule=1MB'
   },
   'regional-fem': {
     id: 'regional-fem',
     title: 'Régionale Féminine',
     teamPic: r1fTeamPic,
-    trainerPic: r1fTrainerPic,
-    trainerName: 'Elodie',
+    trainerPic: eddyPic,
+    trainerName: 'Eddy',
     schedule: [
       { day: 'Mardi', time: '19h00 – 20h45', location: 'Salle Pacome' },
       { day: 'Jeudi', time: '19h00 – 20h45', location: 'Salle Pacome' }
@@ -112,8 +106,7 @@ export const teamsData: Record<string, TeamData> = {
     widgetVersion: 'modern',
     clubUrl: 'https://scorenco.com/volley/clubs/as-sport-et-joie-lille/',
     ffvbUrl:
-      'https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2025/2026&codent=LIFL&poule=1FA',
-    recruitmentStatus: 'full'
+      'https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2025/2026&codent=LIFL&poule=1FA'
   },
   'm18-masc': {
     id: 'm18-masc',
@@ -128,46 +121,43 @@ export const teamsData: Record<string, TeamData> = {
     widgetId: '5dcdb79ed0bf830a19fa30f7',
     clubUrl: 'https://scorenco.com/volley/clubs/as-sport-et-joie-lille/',
     ffvbUrl:
-      'https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2025/2026&codent=LIFL&poule=CMI',
-    recruitmentStatus: 'forming'
+      'https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2025/2026&codent=LIFL&poule=CMI'
   },
   'm18-fem': {
     id: 'm18-fem',
     title: 'M18 Féminine',
     teamPic: m18fTeamPic,
-    trainerPic: m18fTrainerPic,
-    trainerName: 'Aude',
-    subTrainerPic: m18fcoTrainerPic,
-    subTrainerName: 'Hedi',
+    trainers: [
+      { name: 'Aude', pic: m18fTrainerPic },
+      { name: 'Sorayah', pic: sorayaPic }
+    ],
     schedule: [
       { day: 'Mardi', time: '19h00 – 20h45', location: 'Salle Pacome' },
       { day: 'Jeudi', time: '18h00 – 19h15', location: 'Salle Pacome' }
     ],
     widgetId: '5dcdb79ed0bf830a19fa30f7',
-    clubUrl: 'https://scorenco.com/volley/clubs/as-sport-et-joie-lille/',
-    recruitmentStatus: 'full'
+    clubUrl: 'https://scorenco.com/volley/clubs/as-sport-et-joie-lille/'
   },
-  'm13-m15-fem': {
-    id: 'm13-m15-fem',
-    title: 'M13 - M15 Féminine',
+  'm15-fem': {
+    id: 'm15-fem',
+    title: 'M15 Féminine',
     teamPic: defaultTeamPic, // TODO: Remplacer par la vraie image
-    trainerPic: m15fTrainerPic, // TODO: Remplacer par la vraie image
-    trainerName: 'Marion',
+    trainerPic: hediPic,
+    trainerName: 'Hedi',
     schedule: [
       { day: 'Mercredi', time: '18h00 – 19H00', location: 'Salle Pacome' },
       { day: 'Jeudi', time: '18h00 – 19h15', location: 'Salle Pacome' }
     ],
     widgetId: '5dcdb79ed0bf830a19fa30f7',
     clubUrl: 'https://scorenco.com/volley/clubs/as-sport-et-joie-lille/',
-    recruitmentStatus: 'forming',
     ffvbUrl:
       'https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2025/2026&codent=PTFL59&poule=MFY'
   },
   'm15-masc': {
     id: 'm15-masc',
     title: 'M15 Masculin',
-    teamPic: m13mTeamPic, // TODO: Remplacer par la vraie image
-    trainerPic: m13mTrainerPic,
+    teamPic: defaultTeamPic,
+    trainerPic: m15mTrainerPic,
     trainerName: 'Aymeric',
     schedule: [
       { day: 'Mercredi', time: '18h00 – 19h00', location: 'Salle Pacome' },
@@ -184,8 +174,7 @@ export const teamsData: Record<string, TeamData> = {
     teamPic: ecoleVolleyTeamPic,
     trainerPic: loisirVincentPic,
     trainerName: 'Vincent',
-    schedule: [{ day: 'Mercredi', time: '18h00 – 19h00', location: 'Salle Pacôme' }],
-    recruitmentStatus: 'full'
+    schedule: [{ day: 'Mercredi', time: '18h00 – 19h00', location: 'Salle Pacôme' }]
   },
   'competlib-a': {
     id: 'competlib-a',
@@ -195,14 +184,13 @@ export const teamsData: Record<string, TeamData> = {
       { day: 'Lundi', time: '20h00 – 22h00', location: 'Salle Pacome' },
       { day: 'Jeudi', time: '20h45 – 22h30', location: 'Salle Pacome' }
     ],
-    leaderPic: competlibALeaderPic,
-    leaderName: 'Marion',
+    leaderPic: yvonPic,
+    leaderName: 'Yvon',
     widgetId: '5dce96e6e3f1b20a1c1b92dd',
     widgetVersion: 'legacy',
     clubUrl: 'https://scorenco.com/volley/clubs/as-sport-et-joie-lille/',
     ffvbUrl:
-      'https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2025/2026&codent=LIFL&poule=RC1',
-    recruitmentStatus: 'full'
+      'https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2025/2026&codent=LIFL&poule=RC1'
   },
   'competlib-b': {
     id: 'competlib-b',
@@ -218,8 +206,7 @@ export const teamsData: Record<string, TeamData> = {
     widgetVersion: 'modern',
     clubUrl: 'https://scorenco.com/volley/clubs/as-sport-et-joie-lille/',
     ffvbUrl:
-      'https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2025/2026&codent=PTFL59&poule=DLB',
-    recruitmentStatus: 'full'
+      'https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2025/2026&codent=PTFL59&poule=DLB'
   },
   'competlib-c': {
     id: 'competlib-c',
@@ -235,8 +222,7 @@ export const teamsData: Record<string, TeamData> = {
     widgetVersion: 'modern',
     clubUrl: 'https://scorenco.com/volley/clubs/as-sport-et-joie-lille/',
     ffvbUrl:
-      'https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2025/2026&codent=LIFL&poule=RC1',
-    recruitmentStatus: 'full'
+      'https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2025/2026&codent=LIFL&poule=RC1'
   },
   'competlib-d': {
     id: 'competlib-d',
@@ -252,8 +238,7 @@ export const teamsData: Record<string, TeamData> = {
     widgetVersion: 'legacy',
     clubUrl: 'https://scorenco.com/volley/clubs/as-sport-et-joie-lille/',
     ffvbUrl:
-      'https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2025/2026&codent=PTFL59&poule=DLA',
-    recruitmentStatus: 'full'
+      'https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2025/2026&codent=PTFL59&poule=DLA'
   },
   'loisir': {
     id: 'loisir',
@@ -269,7 +254,6 @@ export const teamsData: Record<string, TeamData> = {
       { day: 'Mercredi', time: '19h00 – 20h45', location: 'Salle Pacome' },
       { day: 'Mercredi', time: '20h45 – 22h30', location: 'Salle Pacome' },
       { day: 'Samedi', time: '15h00 – 17h30', location: 'Salle Lestiboudois' }
-    ],
-    recruitmentStatus: 'full'
+    ]
   }
 }

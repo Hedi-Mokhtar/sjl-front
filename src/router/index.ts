@@ -25,6 +25,7 @@ const router = createRouter({
     { path: '/partners', name: 'partners', component: PartnersView },
     { path: '/volunteers', name: 'volunteers', component: VolunteersView },
     { path: '/volunteer-roles', name: 'volunteerRoles', component: VolunteerRolesView },
+    { path: '/teams/m13-m15-fem', redirect: '/teams/m15-fem' },
     { path: '/teams/:teamId', name: 'Team', component: TeamPage }
   ],
 
