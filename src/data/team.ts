@@ -15,19 +15,17 @@ import loisirTeamPic from '@/assets/images/teams/loisir/teampic.jpg'
 import defaultTeamPic from '@/assets/images/teams/default-teampic.jpg'
 
 // TrainerPics
-import pnfTrainerPic from '@/assets/images/teams/pnf/trainer.jpg'
-import r1mTrainerPic from '@/assets/images/teams/r1m/trainer.jpg'
+import etiennePic from '@/assets/images/volunteers/etienne.jpg'
+import eddyPic from '@/assets/images/volunteers/eddy.jpg'
+import clairePic from '@/assets/images/volunteers/claire.jpg'
+import hediPic from '@/assets/images/volunteers/hedi.jpg'
+import sorayaPic from '@/assets/images/volunteers/soraya.jpg'
+import yvonPic from '@/assets/images/volunteers/yvon.jpg'
 import m13mTrainerPic from '@/assets/images/teams/m13m/trainer.jpg'
-import m15fTrainerPic from '@/assets/images/teams/m15f/trainer.jpg'
 import m18fTrainerPic from '@/assets/images/teams/m18f/trainer.jpg'
 import m18mTrainerPic from '@/assets/images/teams/m18m/trainer.jpg'
-import r1fTrainerPic from '@/assets/images/teams/r1f/trainer.jpg'
-
-//CoTrainerPics
-import m18fcoTrainerPic from '@/assets/images/teams/m18f/cotrainer.jpg'
 
 //LeaderPics
-import competlibALeaderPic from '@/assets/images/teams/competliba/leaderpic.jpg'
 import competlibBLeaderPic from '@/assets/images/teams/competlibb/leaderpic.jpg'
 import competlibCLeaderPic from '@/assets/images/teams/competlibc/leaderpic.jpg'
 import competlibDLeaderPic from '@/assets/images/teams/competlibd/leaderpic.jpg'
@@ -68,8 +66,8 @@ export const teamsData: Record<string, TeamData> = {
     id: 'prenational-fem',
     title: 'Pré-Nationale Féminine',
     teamPic: pnfTeamPic,
-    trainerPic: pnfTrainerPic,
-    trainerName: 'Wail',
+    trainerPic: etiennePic,
+    trainerName: 'Étienne',
     schedule: [
       { day: 'Mardi', time: '20h00 – 22h00', location: 'Salle Pacome' },
       { day: 'Jeudi', time: '20h00 – 22h00', location: 'Salle Pacome' }
@@ -85,8 +83,8 @@ export const teamsData: Record<string, TeamData> = {
     id: 'regional-masc',
     title: 'Régionale Masculine',
     teamPic: r1mTeamPic,
-    trainerPic: r1mTrainerPic,
-    trainerName: 'Fred',
+    trainerPic: clairePic,
+    trainerName: 'Claire',
     schedule: [
       { day: 'Mardi', time: '20h45 – 22h30', location: 'Salle Pacome' },
       { day: 'Jeudi', time: '20h45 – 22h30', location: 'Salle Pacome' }
@@ -102,8 +100,8 @@ export const teamsData: Record<string, TeamData> = {
     id: 'regional-fem',
     title: 'Régionale Féminine',
     teamPic: r1fTeamPic,
-    trainerPic: r1fTrainerPic,
-    trainerName: 'Elodie',
+    trainerPic: eddyPic,
+    trainerName: 'Eddy',
     schedule: [
       { day: 'Mardi', time: '19h00 – 20h45', location: 'Salle Pacome' },
       { day: 'Jeudi', time: '19h00 – 20h45', location: 'Salle Pacome' }
@@ -135,10 +133,10 @@ export const teamsData: Record<string, TeamData> = {
     id: 'm18-fem',
     title: 'M18 Féminine',
     teamPic: m18fTeamPic,
-    trainerPic: m18fTrainerPic,
-    trainerName: 'Aude',
-    subTrainerPic: m18fcoTrainerPic,
-    subTrainerName: 'Hedi',
+    trainers: [
+      { name: 'Aude', pic: m18fTrainerPic },
+      { name: 'Sorayah', pic: sorayaPic }
+    ],
     schedule: [
       { day: 'Mardi', time: '19h00 – 20h45', location: 'Salle Pacome' },
       { day: 'Jeudi', time: '18h00 – 19h15', location: 'Salle Pacome' }
@@ -147,12 +145,12 @@ export const teamsData: Record<string, TeamData> = {
     clubUrl: 'https://scorenco.com/volley/clubs/as-sport-et-joie-lille/',
     recruitmentStatus: 'full'
   },
-  'm13-m15-fem': {
-    id: 'm13-m15-fem',
-    title: 'M13 - M15 Féminine',
+  'm15-fem': {
+    id: 'm15-fem',
+    title: 'M15 Féminine',
     teamPic: defaultTeamPic, // TODO: Remplacer par la vraie image
-    trainerPic: m15fTrainerPic, // TODO: Remplacer par la vraie image
-    trainerName: 'Marion',
+    trainerPic: hediPic,
+    trainerName: 'Hedi',
     schedule: [
       { day: 'Mercredi', time: '18h00 – 19H00', location: 'Salle Pacome' },
       { day: 'Jeudi', time: '18h00 – 19h15', location: 'Salle Pacome' }
@@ -195,8 +193,8 @@ export const teamsData: Record<string, TeamData> = {
       { day: 'Lundi', time: '20h00 – 22h00', location: 'Salle Pacome' },
       { day: 'Jeudi', time: '20h45 – 22h30', location: 'Salle Pacome' }
     ],
-    leaderPic: competlibALeaderPic,
-    leaderName: 'Marion',
+    leaderPic: yvonPic,
+    leaderName: 'Yvon',
     widgetId: '5dce96e6e3f1b20a1c1b92dd',
     widgetVersion: 'legacy',
     clubUrl: 'https://scorenco.com/volley/clubs/as-sport-et-joie-lille/',

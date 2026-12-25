@@ -11,7 +11,7 @@ Public-facing website for Sport Joie Lille volleyball club in Lille, France. Thi
 
 The Sport Joie Lille frontend serves as the digital presence for the volleyball club, featuring:
 
-- **Team Showcase**: Displays all club teams from youth categories (M13, M15, M18, M21) to senior competitive levels (Départementale, Régionale, Pré-Nationale), plus recreational Compet'lib groups
+- **Team Showcase**: Displays all club teams from youth categories to senior competitive levels (Régionale, Pré-Nationale), plus recreational Compet'lib groups
 - **Volunteer Portal**: Highlights volunteer contributors with profile cards and role descriptions
 - **Partner Directory**: Showcases sponsoring organizations and collaborators
 - **Schedule Browser**: Interactive calendar showing training times and venue locations for each team
