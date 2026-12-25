@@ -17,7 +17,8 @@
         </h1>
 
         <!-- Burger Menu (Mobile) -->
-        <button @click="menuOpen = !menuOpen" class="md:hidden focus:outline-none text-red-600">
+        <button type="button" :aria-label="menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'" :aria-expanded="menuOpen"
+          @click="menuOpen = !menuOpen" class="rounded p-2 text-red-600 focus-visible:outline focus-visible:outline-2 xl:hidden">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path v-if="!menuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M4 6h16M4 12h16M4 18h16" />

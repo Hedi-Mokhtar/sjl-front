@@ -1,190 +1,51 @@
 <template>
-  <!-- Carrousel d'images - PLEINE LARGEUR (en dehors du conteneur) -->
-  <div class="w-full h-[50vh] sm:h-[60vh] md:h-[70vh] lg:h-[80vh] relative overflow-hidden">
-    <img :src="currentImage" alt="Photo du club" class="w-full h-full object-cover transition-opacity duration-500" />
-
-    <!-- Boutons de navigation - Cachés sur mobile, visibles sur desktop -->
-    <button @click="prevImage"
-      class="hidden md:block absolute top-1/2 left-4 -translate-y-1/2 bg-black bg-opacity-50 text-white p-3 rounded-full hover:bg-opacity-75 transition-all hover:scale-110">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-      </svg>
-    </button>
-
-    <button @click="nextImage"
-      class="hidden md:block absolute top-1/2 right-4 -translate-y-1/2 bg-black bg-opacity-50 text-white p-3 rounded-full hover:bg-opacity-75 transition-all hover:scale-110">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-      </svg>
-    </button>
-
-    <!-- Indicateurs de pagination (dots) -->
-    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-      <button v-for="(img, index) in images" :key="index" @click="goToImage(index)"
-        :class="currentIndex === index ? 'bg-white w-8' : 'bg-white/50 w-3'"
-        class="h-3 rounded-full transition-all duration-300 hover:bg-white">
-      </button>
-    </div>
-
-    <!-- Overlay gradient pour meilleure lisibilité -->
-    <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent pointer-events-none"></div>
-  </div>
-
-  <!-- Conteneur pour le reste du contenu -->
-  <div class="flex flex-col items-center w-full">
-    <section class="-mt-16 w-full px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-xl overflow-hidden">
-
-        <div class="bg-red-600 text-white py-4 px-6">
-          <h2 class="text-xl sm:text-2xl font-bold tracking-wide text-center">
-            Le club
-          </h2>
+  <div class="mx-auto max-w-7xl space-y-8 pb-6 sm:space-y-12">
+    <section class="grid overflow-hidden rounded-3xl border border-stone-200 bg-stone-50 lg:grid-cols-[0.95fr_1.05fr]">
+      <div class="self-center px-6 py-8 sm:px-10 sm:py-12 lg:px-14">
+        <h1 class="max-w-xl text-4xl font-black leading-[1.05] tracking-tight text-stone-900 sm:text-5xl xl:text-6xl">
+          Le volley à Lille, du loisir à la compétition
+        </h1>
+        <p class="mt-4 max-w-md text-base leading-relaxed text-stone-700 sm:text-lg">
+          Depuis 1962, Sport Joie Lille accueille des joueuses et joueurs de tous âges à Vauban–Esquermes.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <RouterLink :to="{ name: 'schedule' }"
+            class="rounded-lg bg-red-700 px-5 py-3 font-semibold text-white hover:bg-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700">
+            Horaires et tarifs
+          </RouterLink>
+          <RouterLink :to="{ name: 'subscription' }"
+            class="rounded-sm font-semibold text-stone-800 underline decoration-stone-400 underline-offset-4 hover:text-red-700">
+            Inscriptions
+          </RouterLink>
         </div>
-
-        <div class="p-6 sm:p-8 md:p-10 text-center">
-          <div class="text-lg sm:text-xl text-gray-700 leading-relaxed space-y-4">
-            <p>
-              <strong class="text-red-600">Fondé en 1962</strong>, Sport Joie Lille est un club de volley-ball au sein
-              du
-              quartier <strong>Vauban–Esquermes</strong>.
-            </p>
-            <p>
-              Nous accueillons joueurs et joueuses de tous âges, du loisir à la compétition, dans une ambiance
-              conviviale et
-              formatrice.
-            </p>
-            <p>
-              Notre objectif : transmettre la passion du volley tout en valorisant
-              <strong class="text-red-600">l'esprit d'équipe</strong>, le respect et le plaisir du jeu.
-            </p>
-          </div>
-        </div>
-
       </div>
+      <img :src="clubPhoto" alt="Photo de groupe de Sport Joie Lille dans le gymnase"
+        class="aspect-[16/10] h-full w-full object-cover object-[center_55%] lg:aspect-[5/4]" fetchpriority="high" />
     </section>
 
-    <SportEasyAccess />
-
-    <!-- Section des cartes - Responsive -->
-    <section class="mt-8 sm:mt-12 md:mt-16 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-
-        <!-- Carte Résultats -->
-        <a href="https://scorenco.com/volley/clubs/sport-joie-lille-volley-2p3d" target="_blank"
-          rel="noopener noreferrer"
-          class="group p-6 bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer block">
-          <div class="flex items-center mb-3">
-            <div class="bg-red-100 p-3 rounded-full mr-3">
-              <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-              </svg>
-            </div>
-            <h3 class="font-bold text-xl text-gray-800 group-hover:text-red-600 transition-colors">Résultats</h3>
-          </div>
-          <p class="text-gray-600">Consultez les résultats des équipes du club</p>
-          <div class="mt-4 flex items-center text-red-600 font-semibold">
-            <span>Voir plus</span>
-            <svg class="w-4 h-4 ml-1 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor"
-              viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-            </svg>
-          </div>
-        </a>
-
-        <!-- Carte FFVB -->
-        <a href="https://www.ffvbbeach.org/ffvbapp/resu/planning_club.php?aff_semaine=&cnclub=0593506&x=12&y=16"
-          target="_blank" rel="noopener noreferrer"
-          class="group p-6 bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer block">
-          <div class="flex items-center mb-3">
-            <div class="bg-red-100 p-3 rounded-full mr-3">
-              <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-              </svg>
-            </div>
-            <h3 class="font-bold text-xl text-gray-800 group-hover:text-red-600 transition-colors">FFVB</h3>
-          </div>
-          <p class="text-gray-600">Lien vers le site officiel de la Fédération Française de Volley</p>
-          <div class="mt-4 flex items-center text-red-600 font-semibold">
-            <span>Accéder</span>
-            <svg class="w-4 h-4 ml-1 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor"
-              viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-            </svg>
-          </div>
-        </a>
-
-        <!-- Carte Inscriptions -->
-        <RouterLink to="/subscription"
-          class="group p-6 bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer block sm:col-span-2 lg:col-span-1">
-          <div class="flex items-center mb-3">
-            <div class="bg-red-100 p-3 rounded-full mr-3">
-              <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-              </svg>
-            </div>
-            <h3 class="font-bold text-xl text-gray-800 group-hover:text-red-600 transition-colors">Inscriptions</h3>
-          </div>
-          <p class="text-gray-600">Les inscriptions pour la saison 2026–2027 sont fermées.</p>
-          <div class="mt-4 flex items-center text-red-600 font-semibold">
-            <span>Voir les informations</span>
-            <svg class="w-4 h-4 ml-1 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor"
-              viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-            </svg>
-          </div>
-        </RouterLink>
-
-      </div>
+    <section aria-label="Résultats et inscriptions" class="grid gap-3 md:grid-cols-3">
+      <RouterLink :to="{ name: 'subscription' }"
+        class="rounded-xl border border-stone-200 bg-white p-5 hover:border-red-600">
+        <span class="font-bold text-stone-900">Inscriptions et essais</span>
+        <span class="mt-1 block text-sm text-stone-600">Inscriptions 2026–2027 fermées. Demandes d’essai possibles.</span>
+      </RouterLink>
+      <a href="https://scorenco.com/volley/clubs/sport-joie-lille-volley-2p3d" target="_blank" rel="noopener noreferrer"
+        class="rounded-xl border border-stone-200 bg-white p-5 hover:border-red-600">
+        <span class="font-bold text-stone-900">Résultats sur Score’n’co</span>
+        <span class="mt-1 block text-sm text-stone-600">Consulter les résultats des équipes du club.</span>
+      </a>
+      <a href="https://www.ffvbbeach.org/ffvbapp/resu/planning_club.php?aff_semaine=&cnclub=0593506&x=12&y=16"
+        target="_blank" rel="noopener noreferrer" class="rounded-xl border border-stone-200 bg-white p-5 hover:border-red-600">
+        <span class="font-bold text-stone-900">Calendrier FFVB</span>
+        <span class="mt-1 block text-sm text-stone-600">Accéder au planning fédéral du club.</span>
+      </a>
     </section>
 
-    <!-- Carte Google Maps -->
     <LocationMap />
-
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
-
-import clubPic1 from '@/assets/images/clubpic1.jpg'
-import clubPic2 from '@/assets/images/clubpic2.jpg'
-import clubPic3 from '@/assets/images/clubpic3.jpg'
-import clubPic4 from '@/assets/images/clubpic4.jpg'
-
+import clubPhoto from '@/assets/images/clubpic1.jpg'
 import LocationMap from '@/components/common/LocationMap.vue'
-import SportEasyAccess from '@/components/common/SportEasyAccess.vue'
-
-const images = [clubPic1, clubPic2, clubPic3, clubPic4]
-const currentIndex = ref(0)
-const currentImage = ref(images[currentIndex.value])
-
-let interval: ReturnType<typeof setInterval> | null = null
-
-onMounted(() => {
-  interval = setInterval(nextImage, 5000)
-})
-
-onUnmounted(() => {
-  if (interval !== null) {
-    clearInterval(interval)
-  }
-})
-
-function nextImage() {
-  currentIndex.value = (currentIndex.value + 1) % images.length
-  currentImage.value = images[currentIndex.value]
-}
-
-function prevImage() {
-  currentIndex.value = (currentIndex.value - 1 + images.length) % images.length
-  currentImage.value = images[currentIndex.value]
-}
-
-function goToImage(index: number) {
-  currentIndex.value = index
-  currentImage.value = images[currentIndex.value]
-}
 </script>

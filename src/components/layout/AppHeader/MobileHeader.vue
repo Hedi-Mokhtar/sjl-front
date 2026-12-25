@@ -1,6 +1,6 @@
 <template>
   <nav v-if="menuOpen"
-    class="md:hidden bg-gray-50 rounded-b-lg p-4 shadow-inner border-t border-red-200 overflow-y-auto max-h-[80vh]">
+    class="xl:hidden bg-gray-50 rounded-b-lg p-4 shadow-inner border-t border-red-200 overflow-y-auto max-h-[80vh]">
     <!-- Réseaux sociaux en haut du menu mobile (visible uniquement sur très petit mobile) -->
     <div class="sm:hidden mb-4 pb-4 border-b border-gray-300">
       <div class="flex justify-center">
@@ -117,6 +117,13 @@
         <RouterLink :to="item.path" @click="closeMenu"
           class="block py-2 px-4 rounded-md border-2 border-red-600 text-red-600 hover:bg-red-600 hover:text-white transition-all duration-200 font-semibold text-center">
           {{ item.label }}
+        </RouterLink>
+      </li>
+
+      <li>
+        <RouterLink :to="{ name: 'members' }" @click="closeMenu"
+          class="block rounded-md px-4 py-2 text-center text-sm font-medium text-gray-700 hover:text-red-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-700">
+          Espace membres
         </RouterLink>
       </li>
 
