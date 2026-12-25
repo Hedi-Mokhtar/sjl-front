@@ -206,7 +206,7 @@
 
         <div class="p-6 sm:p-8 space-y-4 flex-1 flex flex-col">
           <p class="text-gray-700 leading-relaxed">
-            Catégories M13, M15 et M18 ! Nous formons les <strong>champions de demain</strong> dans un cadre
+            M13 masculine, M15 et M18 féminines et masculines ! Nous formons les <strong>champions de demain</strong> dans un cadre
             éducatif et sportif. Initiation, perfectionnement et compétition adaptés à chaque âge.
           </p>
 
