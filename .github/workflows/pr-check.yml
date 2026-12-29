@@ -26,13 +26,10 @@ jobs:
           cache: 'pnpm'
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
       - name: Lint code
         run: pnpm exec eslint "src/**/*.{ts,vue}"
 
-      - name: Run TypeScript type check
-        run: pnpm exec vue-tsc --noEmit
-
-      - name: Build project
-        run: pnpm exec vite build
+      - name: Type-check and build
+        run: pnpm build

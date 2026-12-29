@@ -1,64 +1,60 @@
+# Sport Joie Lille
+
 [![PR Checks](https://github.com/Hedi-Mokhtar/sjl-front/actions/workflows/pr-check.yml/badge.svg)](https://github.com/Hedi-Mokhtar/sjl-front/actions/workflows/pr-check.yml)
-[![Vercel](https://img.shields.io/badge/deployed-vercel-black?logo=vercel)](https://sjl-front.vercel.app)
-[![Vue 3](https://img.shields.io/badge/vue-3-42b883?logo=vue.js)](https://vuejs.org)
-[![TypeScript](https://img.shields.io/badge/typescript-5-3178c6?logo=typescript)](https://www.typescriptlang.org)
 
-# Sport Joie Lille - Frontend Website
+The public website for Sport Joie Lille, a volleyball club in Lille, France. Players and families use it to find a team, check practice times and venues, and contact the club about trial sessions. Members can find club resources and links to external services.
 
-Public-facing website for Sport Joie Lille volleyball club in Lille, France. This application presents club information including competitive teams (from youth to senior level), volunteer opportunities, partner organizations, training schedules, and membership registration.
+[Visit the live website](https://sjl-front.vercel.app/)
 
-## What This Application Does
+## Screenshots
 
-The Sport Joie Lille frontend serves as the digital presence for the volleyball club, featuring:
+| Desktop home page                                                           | Mobile home page                                                          |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| ![Sport Joie Lille home page on desktop](docs/screenshots/home-desktop.png) | ![Sport Joie Lille home page on mobile](docs/screenshots/home-mobile.png) |
 
-- **Team Showcase**: Displays all club teams from youth categories to senior competitive levels (Régionale, Pré-Nationale), plus recreational Compet'lib groups
-- **Volunteer Portal**: Highlights volunteer contributors with profile cards and role descriptions
-- **Partner Directory**: Showcases sponsoring organizations and collaborators
-- **Schedule Browser**: Interactive calendar showing training times and venue locations for each team
-- **Subscription Interface**: Handles new member registration workflows
-- **Contact Information**: Provides club contact details and location mapping
+## What the site covers
 
-## Getting Started
+- A directory of youth, senior, recreational and Compet'lib teams with team detail pages.
+- A weekly training schedule with venue links and a downloadable poster.
+- Trial and membership information, contact forms, volunteer roles, partners and club shop links.
+- Links to external services such as SportEasy and Score'n'co.
 
-**Required Software**: Node.js 20.19+ or 22.12+ with pnpm package manager
+## Architecture
 
-**Quick Start Commands**:
+Vue 3 and TypeScript power the client, Vue Router maps URLs to views, and Tailwind CSS and local styles handle layout. Vite builds the single-page application. Team, volunteer, partner and navigation data live in typed modules under `src/data/`. Contact submissions go from the browser to the configured form provider.
+
+See [architecture](docs/ARCHITECTURE.md), [project structure](docs/PROJECT_STRUCTURE.md) and [development guidelines](docs/DEVELOPMENT.md).
+
+## Local development
+
+Use Node.js 20.19+ within the 20.x release line or Node.js 22.12+, along with pnpm 10.32.1.
 
 ```bash
-pnpm install          # Install dependencies
-pnpm dev              # Launch development server (http://localhost:5173)
-pnpm build            # Create production bundle
-pnpm preview          # Test production build locally
-pnpm lint             # Check code quality with ESLint
-pnpm format           # Apply Prettier formatting
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-## Technical Foundation
+Open <http://localhost:5173>. To enable form delivery, copy [`.env.example`](.env.example) to `.env.local` and configure a form provider.
 
-Built with Vue 3 Composition API, TypeScript for type safety, Vite for fast builds, Vue Router for navigation, and TailwindCSS for styling. The application uses pnpm workspaces and requires Node 20.19.0+ or 22.12.0+.
+| Variable             | Use                                                                 |
+| -------------------- | ------------------------------------------------------------------- |
+| `VITE_WEB3FORMS_KEY` | Access key for the primary form submission provider                 |
+| `VITE_CONTACT_EMAIL` | Optional address included in the Web3Forms payload                  |
+| `VITE_FORMSPREE_URL` | Formspree endpoint used when Web3Forms is absent or reports failure |
 
-**Editor Recommendation**: VS Code with Vue Language Features (Volar) extension enabled
+Vite bundles these variables into the client. Use values intended for browser use.
 
-## Documentation Structure
+| Command                                | Purpose                                  |
+| -------------------------------------- | ---------------------------------------- |
+| `pnpm exec eslint "src/**/*.{ts,vue}"` | Lint without rewriting source files      |
+| `pnpm type-check`                      | Validate the Vue and TypeScript projects |
+| `pnpm build`                           | Type-check and build into `dist/`        |
+| `pnpm preview`                         | Serve the built app locally              |
+| `pnpm exec prettier --check src/`      | Check source formatting                  |
+| `pnpm format`                          | Apply source formatting                  |
 
-Further technical details are available in `/docs`:
-
-- Architecture decisions and component hierarchy
-- Folder organization and file naming conventions
-- Development workflows and contribution guidelines
-
-See the docs folder for comprehensive technical documentation.
+There is currently no automated application test suite. For changes to the site, manually check desktop and mobile navigation, a direct team URL, the training schedule and the contact form's request categories.
 
 ## Deployment
 
-Automatically deployed to Vercel on every push to `main`.
-Environment variables must be configured in the Vercel dashboard.
-
-## Environment Variables
-
-Copy `.env.example` to `.env.local` and fill in the values:
-
-| Variable             | Description                 |
-| -------------------- | --------------------------- |
-| `VITE_FORMSPREE_URL` | Formspree form endpoint URL |
-| `VITE_CONTACT_EMAIL` | Club contact email for CC   |
+The live site is hosted on Vercel. [`vercel.json`](vercel.json) rewrites incoming application URLs to `index.html` so Vue Router can resolve direct links. Set any contact provider configuration in the deployment environment before building.
