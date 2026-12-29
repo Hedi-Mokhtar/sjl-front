@@ -12,7 +12,7 @@
 
       <!-- Club avec sous-menu mobile -->
       <li>
-        <button @click="clubOpen = !clubOpen"
+        <button type="button" :aria-expanded="clubOpen" @click="clubOpen = !clubOpen"
           class="w-full py-2 px-4 rounded-md border-2 border-red-600 text-red-600 hover:bg-red-600 hover:text-white transition-all duration-200 font-semibold flex justify-center items-center relative">
           <span>Club</span>
           <svg class="w-4 h-4 transition-transform absolute right-4" :class="{ 'rotate-180': clubOpen }" fill="none"
@@ -33,7 +33,7 @@
 
       <!-- Équipe avec sous-menu mobile -->
       <li>
-        <button @click="equipeOpen = !equipeOpen"
+        <button type="button" :aria-expanded="equipeOpen" @click="equipeOpen = !equipeOpen"
           class="w-full py-2 px-4 rounded-md border-2 border-red-600 text-red-600 hover:bg-red-600 hover:text-white transition-all duration-200 font-semibold flex justify-center items-center relative">
           <span>Équipes</span>
           <svg class="w-4 h-4 transition-transform absolute right-4" :class="{ 'rotate-180': equipeOpen }" fill="none"
@@ -72,7 +72,7 @@
 
       <!-- Bénévoles avec sous-menu mobile -->
       <li>
-        <button @click="volunteersOpen = !volunteersOpen"
+        <button type="button" :aria-expanded="volunteersOpen" @click="volunteersOpen = !volunteersOpen"
           class="w-full py-2 px-4 rounded-md border-2 border-red-600 text-red-600 hover:bg-red-600 hover:text-white transition-all duration-200 font-semibold flex justify-center items-center relative">
           <span>Bénévoles</span>
           <svg class="w-4 h-4 transition-transform absolute right-4" :class="{ 'rotate-180': volunteersOpen }"
@@ -93,7 +93,7 @@
 
       <!-- Partenaires avec sous-menu mobile -->
       <li>
-        <button @click="partnersOpen = !partnersOpen"
+        <button type="button" :aria-expanded="partnersOpen" @click="partnersOpen = !partnersOpen"
           class="w-full py-2 px-4 rounded-md border-2 border-red-600 text-red-600 hover:bg-red-600 hover:text-white transition-all duration-200 font-semibold flex justify-center items-center relative">
           <span>Partenaires</span>
           <svg class="w-4 h-4 transition-transform absolute right-4" :class="{ 'rotate-180': partnersOpen }" fill="none"
