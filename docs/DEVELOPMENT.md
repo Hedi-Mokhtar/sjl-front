@@ -7,7 +7,7 @@
 After cloning the repository, install dependencies using pnpm (not npm or yarn, as this project uses pnpm workspaces):
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 ```
 
 Launch the development server which provides hot module replacement:
@@ -230,7 +230,7 @@ Never commit the `/dist` directory - it's excluded via `.gitignore`.
 
 ### Before Committing
 
-1. Run linting: `pnpm lint`
+1. Run ESLint without rewriting files: `pnpm exec eslint "src/**/*.{ts,vue}"`
 2. Run type checking: `pnpm type-check`  
 3. Test the application: `pnpm dev`
 4. Review changes carefully

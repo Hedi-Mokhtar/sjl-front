@@ -1,7 +1,7 @@
 <template>
-  <nav class="hidden xl:flex xl:items-center xl:gap-4">
+  <nav class="hidden xl:flex xl:items-center xl:gap-2 2xl:gap-4">
     <!-- Navigation principale -->
-    <ul class="flex items-center space-x-3 lg:space-x-4">
+    <ul class="flex items-center space-x-2 2xl:space-x-4">
 
       <ClubDropdown />
 
